@@ -1,0 +1,12 @@
+# Org-specific terms to strip before distilling and to block before every push.
+# This file is copied to redact.local.txt (gitignored) — keep the real one off GitHub.
+#   literal term         case-insensitive whole word -> <ORG>
+#   re:REGEX => <LABEL>  regex, placeholder optional (default <REDACTED>)
+#
+# Company / product / client names
+acme
+acme-product
+# Ticket keys
+re:\bPROJ-\d+\b => <TICKET>
+# Internal domains
+re:\b[\w.-]*\.acme\.(com|io|internal)\b => <DOMAIN>

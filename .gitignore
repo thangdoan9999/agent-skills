@@ -1,0 +1,6 @@
+redact.local.txt
+config.local.env
+.state/
+digest/
+__pycache__/
+skills/*/opener-log.md
