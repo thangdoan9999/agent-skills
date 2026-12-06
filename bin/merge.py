@@ -103,11 +103,31 @@ def reject(num):
 
 
 def parse(raw):
-    start, end = raw.find("["), raw.rfind("]")
-    if start < 0 or end < start:
-        return []
-    items = json.loads(raw[start : end + 1])
-    return [i for i in items if isinstance(i, dict) and i.get("title") and i.get("lesson")]
+    """The first JSON array of lesson objects in the distiller's answer.
+
+    The model may wrap the array in prose or code fences, and prose can hold its own brackets
+    ("Based on [the digest]…", "see [#012]"), so try a JSON decode at every '[' instead of slicing
+    from the first '[' to the last ']'. An answer with no usable array is warned about and yields
+    no lessons rather than crashing the daily run.
+    """
+    decoder = json.JSONDecoder()
+    empty_array = False
+    for i, ch in enumerate(raw):
+        if ch != "[":
+            continue
+        try:
+            items, _ = decoder.raw_decode(raw, i)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(items, list):
+            continue
+        lessons = [x for x in items if isinstance(x, dict) and x.get("title") and x.get("lesson")]
+        if lessons:
+            return lessons
+        empty_array = empty_array or not items
+    if "[" in raw and not empty_array:
+        print("merge: no JSON array of lessons found in the distiller's answer; nothing added", file=sys.stderr)
+    return []
 
 
 def render(item, num, kind, topic, title, lid, date, clean):
