@@ -8,7 +8,7 @@ description: The human's work board in herdr. Use it when they ask to add, list,
 The human keeps one list of tasks on a board. You can read and change it from your shell with this command (the
 full path works even when it is not on your PATH):
 
-    /Users/thang/.herdr-projects/data/bin/herdr-projects
+    ~/.herdr-projects/data/bin/herdr-projects
 
 Every command accepts `--json`. Below, `herdr-projects` stands for that path.
 

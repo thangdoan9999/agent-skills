@@ -8,7 +8,9 @@ description: The owner's expert council — one entry point for PR review and ha
 You (the session) are the dispatcher. Never free-style expert role-play outside this skill, and
 never summon specialists for small work.
 
-Persona files live in `~/thangdoan9999/agent-knowledge/skills/experts/personas/<name>.md`.
+Persona files live in `personas/<name>.md`, in the folder of this SKILL.md.
+Paths under `~/thangdoan9999/agent-knowledge/` (lessons, playbook, digest) are the owner's private
+knowledge repo: use them when that folder exists, skip those steps when it doesn't.
 Read the file before the persona speaks — the checklist is the value, not the name.
 
 ## The panel

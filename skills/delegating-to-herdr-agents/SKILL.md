@@ -15,11 +15,17 @@ Delegate every code change, including a one-line bug fix: opencode executes, the
 
 | Task | Agent |
 |---|---|
-| Mechanical change, evidence recording, PR description draft | opencode `zai-coding-plan/glm-5.3` |
+| Mechanical change, evidence recording, PR description draft | opencode, first working model below |
 | Normal feature or bug in 1–3 files | codex `gpt-6.1-terra`, effort medium |
 | BE+FE together, tricky bug, migration, second reviewer | codex `gpt-6.1-sol`, effort high |
 
-opencode always runs on `zai-coding-plan/glm-5.3` (the human's choice): `glm-5.3-highspeed` is broken, and the flash variants are out. The codex ranking sol > terra > luna comes from the names, not from measurement. Before you use a model name, check it in `herdr-projects models <codex|opencode>`.
+No opencode model is fixed. Try them in this order and take the first that answers:
+
+1. `zai-coding-plan/glm-5.3` (the human's first choice; `glm-5.3-highspeed` is broken);
+2. another model the sign-in can use, from `opencode models` or `herdr-projects models opencode` (e.g. `deepseek/deepseek-flash`, `zai/glm-5.3`);
+3. codex `gpt-6.1-terra`, when no opencode model answers.
+
+A model is out when its first reply is a quota or balance error ("Insufficient balance", "Free usage limit reached", HTTP 429). Say in one line which model you switched to and why. The codex ranking sol > terra > luna comes from the names, not from measurement. Never use a model name you have not seen in those listings.
 
 ## 3. Write the task file
 
@@ -36,8 +42,9 @@ Give each agent its own tab, labelled with the task, so the human can review one
 
 ```bash
 # opencode: v2 has no -m flag for its TUI, so pass the model through config
+MODEL=<provider/model picked in step 2>
 TAB=$(herdr tab create --workspace "$HERDR_WORKSPACE_ID" --cwd "$PWD" --label "<task>" \
-  --env 'OPENCODE_CONFIG_CONTENT={"model":"zai-coding-plan/glm-5.3"}' --no-focus)
+  --env "OPENCODE_CONFIG_CONTENT={\"model\":\"$MODEL\"}" --no-focus)
 PANE=$(echo "$TAB" | python3 -c 'import json,sys;print(json.load(sys.stdin)["result"]["root_pane"]["pane_id"])')
 herdr agent start <name> --kind opencode --pane "$PANE"
 

@@ -28,7 +28,43 @@ One repo that makes Claude Code, Codex and OpenCode work the same way on every m
 | [explain-be](#explain-be) | understand backend code in plain words |
 | [english-prompt-coach](#english-prompt-coach) | improve your English from your own prompts |
 
-Plus the [daily pipeline](#daily-pipeline) that writes the lessons, and [setup](#new-machine).
+Start with [Install](#install). Plus the [daily pipeline](#daily-pipeline) that writes the lessons, and the [full setup](#full-setup-owners-machine) for the owner's own machines.
+
+## Install
+
+Pick only the skills you want. Needs `git`, `bash` and `python3`; works on macOS and Linux.
+
+```sh
+git clone https://github.com/thangdoan9999/agent-skills.git ~/agent-skills
+cd ~/agent-skills
+
+./install-skills.sh --list                    # what each skill does and what it needs
+./install-skills.sh                           # choose from a numbered list
+./install-skills.sh experts grouped-commits   # or name the skills
+./install-skills.sh --all                     # or take every skill
+```
+
+Then restart your agent session (Claude Code, Codex or OpenCode) so it loads the new skills.
+
+**Options**
+
+| Option | What it does |
+|---|---|
+| `--agent claude` | install for one agent only: `claude`, `codex`, `opencode`, or `all` (default) |
+| `--copy` | copy the files instead of linking them (they no longer update on `git pull`) |
+| `--uninstall <skills>` | remove skills this script installed; anything else is left alone |
+
+**Where the skills go**
+
+| Agent | Folder |
+|---|---|
+| Claude Code | `~/.claude/skills/<skill>` |
+| Codex, OpenCode | `~/.agents/skills/<skill>` |
+
+- **Update:** `git pull` in the clone. Installed skills are links, so they update at once.
+- **Safe:** a folder or link you already have under the same name is moved aside as `<skill>.bak.<time>`, never deleted.
+- **Dependencies:** `link-ac-comments-to-pr` installs `ac-checklist` with it.
+- **What each skill needs** (gh CLI, ClickUp connector, herdr…) is printed by `--list` and again after install.
 
 ---
 
@@ -121,7 +157,7 @@ Plus the [daily pipeline](#daily-pipeline) that writes the lessons, and [setup](
 **What it does:** saves cost by splitting roles.
 
 1. Claude finds the root cause and writes `TASK-<slug>.md` (goal, files, checks, guardrails).
-2. **opencode** (`zai-coding-plan/glm-5.3`) writes the code in its own herdr tab.
+2. **opencode** writes the code in its own herdr tab, on the first model that answers (`zai-coding-plan/glm-5.3` first, then any other available model when it is out of quota).
 3. **codex** reviews the diff.
 4. Claude checks the result and shows you; nothing is committed or pushed without your yes.
 
@@ -182,7 +218,9 @@ git commit + push (origin must belong to $AK_REMOTE_OWNER)
 
 ![daily pipeline demo](docs/demos/daily-pipeline.gif)
 
-## New machine
+## Full setup (owner's machine)
+
+`install.sh` installs every skill **plus** the owner's global rules, local redaction list and the daily lessons job. Others only need [Install](#install).
 
 ```sh
 git clone git@github.com:thangdoan9999/agent-skills.git ~/thangdoan9999/agent-knowledge
@@ -200,9 +238,16 @@ $EDITOR ~/thangdoan9999/agent-knowledge/redact.local.txt
 | `bin/bench.py --engines claude:haiku codex:gpt-6.1-sol opencode:zai-coding-plan/glm-5.3-flash --judge claude:opus` | compare engines on one digest (blind judge) |
 | `launchctl kickstart gui/$(id -u)/com.agent-knowledge.daily` | run the scheduled job now |
 | `python3 docs/demos/make_gifs.py [skill]` | regenerate the README GIFs |
+| `./install-skills.sh --list` | list skills, what they do and need |
 
 Settings: `config.env` (shared), `config.local.env` (per machine, gitignored).
 
 ## License
 
-**All rights reserved.** Personal use by the owner only; no use, copying, modification or commercial use by anyone else. See [LICENSE](LICENSE).
+[PolyForm Noncommercial 1.0.0](LICENSE).
+
+- **Allowed:** install, use, change and share the skills for personal, study, research or other noncommercial purposes; non-profits, schools and public bodies too.
+- **Not allowed:** any commercial use, such as selling them, putting them in a paid product or service, or using them in paid client work.
+- **Keep the notice:** when you share any part, include the license and its `Required Notice:` line.
+
+For commercial use, ask the owner for a separate license.

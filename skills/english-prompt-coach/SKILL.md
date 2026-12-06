@@ -10,7 +10,7 @@ Goal: the user writes every prompt in correct English by reflex. Coach from thei
 
 Args may name a window (`7d`, `since 2026-11-10`, a branch/ticket like `LMS-142`). Default: last 7 days.
 
-Run `python3 ~/.agents/skills/english-prompt-coach/collect.py --days 7` (or `--since YYYY-MM-DD`, `--grep LMS-142`). It reads `~/.claude/history.jsonl` and `~/.codex/history.jsonl`, drops slash commands, pasted blobs and agent-written task strings, and prints one prompt per line with date.
+Run `python3 <this skill's folder>/collect.py --days 7` (the `collect.py` next to this SKILL.md) (or `--since YYYY-MM-DD`, `--grep LMS-142`). It reads `~/.claude/history.jsonl` and `~/.codex/history.jsonl`, drops slash commands, pasted blobs and agent-written task strings, and prints one prompt per line with date.
 
 Done when you hold the user-typed prompts for the window.
 

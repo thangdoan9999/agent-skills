@@ -12,18 +12,8 @@ for bin in git python3 claude; do
   command -v "$bin" >/dev/null || echo "warning: $bin not on PATH (needed by the daily job with AK_ENGINE=$AK_ENGINE)"
 done
 
-# Codex and OpenCode read ~/.agents/skills; Claude Code reads ~/.claude/skills.
-# A real directory already there is moved aside, never overwritten.
-mkdir -p "$HOME/.agents/skills" "$HOME/.claude/skills"
-for dir in "$REPO"/skills/*/; do
-  name="$(basename "$dir")"
-  for link in "$HOME/.agents/skills/$name" "$HOME/.claude/skills/$name"; do
-    [ -e "$link" ] && [ ! -L "$link" ] && mv "$link" "$link.bak.$(date +%s)" && echo "moved aside: $link"
-  done
-  ln -sfn "$REPO/skills/$name" "$HOME/.agents/skills/$name"
-  ln -sfn "$HOME/.agents/skills/$name" "$HOME/.claude/skills/$name"
-done
-echo "skills linked: $(ls "$REPO/skills" | tr '\n' ' ')"
+# Every skill, for every agent (install-skills.sh alone installs a chosen few).
+"$REPO/install-skills.sh" --all --agent all
 
 # Global rules: Claude and OpenCode use global/AGENTS.md as-is; Codex keeps its own
 # AGENTS.md (persona) and gets a pointer line.

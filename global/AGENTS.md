@@ -12,7 +12,7 @@ Correctness over agreement: when a requirement or technical assumption looks fla
 
 ## Who writes code
 
-Claude plans, finds root causes and checks results; opencode (`zai-coding-plan/glm-5.3`) writes every code change, bug fixes included, however small; codex reviews the diff. Use the `delegating-to-herdr-agents` skill. Claude edits code itself only when opencode cannot run.
+Claude plans, finds root causes and checks results; opencode writes every code change (no fixed model: `zai-coding-plan/glm-5.3` first, another available model when it is out of quota; see the skill), bug fixes included, however small; codex reviews the diff. Use the `delegating-to-herdr-agents` skill. Claude edits code itself only when opencode cannot run.
 
 **Exception — company account:** when Claude is signed in with a company email (`@company.example`, shown as the session's user email) or runs with `CLAUDE_CONFIG_DIR=~/.claude-work`, Claude alone implements and reviews; never opencode, codex, herdr or the `delegating-to-herdr-agents` skill. For parallel work, use Claude Code's own sessions (one git worktree each) and subagents.
 
