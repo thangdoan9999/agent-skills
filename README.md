@@ -8,8 +8,9 @@ One repo that makes Claude Code, Codex and OpenCode work the same way on every m
 
 > The GIFs below are **scripted re-enactments with made-up data** (`acme-lms`, `LMS-142`, `trainer-01`), not recordings of real work.
 > This is the public showcase of a private working repo: lessons, playbook and history are left out.
-> They show the prompt you type and the shape of what the skill produces.
-> Regenerate them with `python3 docs/demos/make_gifs.py` (needs `pillow`).
+> Each one follows its skill's `SKILL.md` step by step: the prompt you type, the tools it runs, and its output in the exact format the skill prescribes.
+> The bar at the bottom names the current step. The daily-pipeline GIF uses real log lines from this repo.
+> Regenerate them with `python3 docs/demos/make_gifs.py` (needs `pillow` and `fonttools`, and macOS fonts).
 
 ## Contents
 
@@ -108,7 +109,13 @@ Then restart your agent session (Claude Code, Codex or OpenCode) so it loads the
 
 **Try:** "write the PR description for this fix", "reply to the review comments".
 
-![explaining-bug-fixes demo](docs/demos/explaining-bug-fixes.gif)
+**Your own fix:**
+
+![explaining-bug-fixes demo: your own fix](docs/demos/explaining-bug-fixes.gif)
+
+**Reviewing someone's PR, then replying to your own reviewer:**
+
+![explaining-bug-fixes demo: review and reply](docs/demos/explaining-bug-fixes-review.gif)
 
 ### ac-checklist
 
